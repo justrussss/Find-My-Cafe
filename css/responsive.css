@@ -1,0 +1,56 @@
+/* Extra rules so every page fits phones, tablets, landscape phones and touch screens.
+   Loaded last on every page, so it can adjust the other stylesheets. */
+
+/* Long words and email addresses wrap instead of widening the page. */
+body{overflow-wrap:break-word}
+
+/* Tablets and narrow windows: switch to the ☰ menu before the links get crowded. */
+@media(max-width:900px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;
+    padding:12px 15px 20px;background:rgba(89,67,55,.97);box-shadow:0 8px 12px #0002;
+    max-height:calc(100vh - 68px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links,.auth-links{gap:4px}
+  .auth-links{flex-direction:column;align-items:stretch}
+  .nav-link{padding:11px 16px;font-size:13px;text-align:left}
+}
+
+/* The popup fits the visible screen, even with a phone's address bar showing. */
+@supports(height:100dvh){
+  .modal{max-height:min(90dvh,900px)}
+  @media(max-width:900px){.nav-links{max-height:calc(100dvh - 68px)}}
+}
+
+/* Touch screens: no "lifted" buttons or zoomed photos left over after a tap. */
+@media(hover:none){
+  .btn:hover{transform:none}
+  .cafe-card:hover .cafe-image img{transform:none}
+}
+
+/* Phones */
+@media(max-width:720px){
+  .results-bar{flex-wrap:wrap;align-items:flex-start}
+}
+
+/* Small phones */
+@media(max-width:480px){
+  .modal-backdrop{padding:10px}
+  .modal-inner{padding:20px 18px 24px}
+  .modal-actions .btn{flex:1 1 100%}
+  .panel,.auth-card{padding:20px 16px}
+  .filter-panel{padding:18px}
+  .footer-grid{grid-template-columns:1fr}
+  .empty-state{padding:40px 16px}
+}
+
+/* Phones turned sideways and other short screens. */
+@media(max-height:560px) and (orientation:landscape){
+  html{scroll-padding-top:66px}
+  .nav{min-height:58px}
+  .brand-mark{width:34px;height:34px;font-size:18px}
+  .nav-links{max-height:calc(100vh - 58px)}
+  .split-map{position:static}
+  .split-map .city-map{height:300px;min-height:0}
+  .modal-photo{height:150px}
+}

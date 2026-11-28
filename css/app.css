@@ -1,0 +1,47 @@
+/* Styles added for accounts, 2FA and admin. Uses the variables from style.css. */
+.auth-links{display:flex;align-items:center;gap:8px}
+button.nav-link{border:0;font-family:inherit}
+.nav-cta{background:#806451}
+.notice{padding:13px 16px;border-radius:10px;background:#f1e6da;font-size:13px;margin:0 0 20px}
+.notice.error{background:#f8ddd6;color:#7d2a1a}
+.notice.success{background:#e1eed9;color:#33541f}
+.cafe-image .favorite{position:absolute;top:10px;right:12px;z-index:1;width:38px;height:38px;border:0;border-radius:50%;background:#fffaf0;color:#a0432f;font-size:21px;line-height:1}
+.page{padding:55px 0 80px;min-height:65vh}
+.container.narrow{width:min(520px,calc(100% - 32px))}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin-bottom:22px}
+.panel h2{font-size:27px}
+.form{display:flex;flex-direction:column;gap:16px}
+.field textarea{width:100%;min-height:100px;background:#faf6f0;border:1px solid #dfd3c5;border-radius:9px;padding:10px 13px;font:inherit}
+.check{display:flex;gap:9px;align-items:center;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button[aria-pressed="true"]{background:var(--brown);color:white}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.item-list{list-style:none;padding:0}
+.item-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qr{width:200px;height:200px;background:white;padding:8px;border-radius:10px;margin-bottom:12px}
+.secret{display:block;overflow-wrap:anywhere;background:#f2e7d9;padding:10px;border-radius:8px;margin-bottom:16px}
+.mfa-panel{text-align:center}
+.mfa-panel .qr{display:block;margin-inline:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+@media(min-width:721px) and (max-width:1000px){.nav-links,.auth-links{gap:0}.nav-link{font-size:12px;padding:8px 6px}.brand{font-size:19px}}
+@media(max-width:720px){.auth-links{flex-direction:column;align-items:stretch}.panel{padding:20px}}
+/* Members area and privacy page */
+.signed-in .guest-only{display:none}
+.panel.danger{border-color:#d9a08f}
+.btn-danger{background:#8c2f1b;color:white}
+.btn-danger:hover{background:#6f2414}
+.prose{width:min(760px,calc(100% - 32px))}
+.prose h2{font-size:22px;margin:28px 0 8px}
+.prose li{margin-bottom:6px}
+.inline-link{text-decoration:underline;font-weight:700}
+.item-list li>span{min-width:0;overflow-wrap:anywhere}
+/* Menu links land directly under the header. */
+html{scroll-padding-top:82px}
+@media(max-width:720px){html{scroll-padding-top:68px}}
+/* Page changes fade smoothly, and the header stays still (Chrome and Edge). */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

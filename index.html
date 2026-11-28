@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#513b31">
+  <meta name="description" content="FindMyCoffee helps you discover cafés across the barangays of Las Piñas City.">
+  <title>FindMyCoffee | Your Las Piñas Café Guide</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <!-- Start connecting to the font, library and database servers right away. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://jmgxmbiviqhjqydzfbdz.supabase.co" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/map.css">
+  <script type="module" src="js/home.js"></script>
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Chrome loads a page in the background when you hover a link, so it opens instantly. -->
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'], [data-no-prerender]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="home">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="FindMyCoffee home"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active guest-only" href="#home">Home</a>
+        <a class="nav-link guest-only" href="#about">About Us</a>
+        <a class="nav-link guest-only" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#locations">Map</a>
+        <a class="nav-link guest-only" href="#faqs">FAQs</a>
+        <span class="auth-links" id="authLinks"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR LOCAL COFFEE DIRECTORY · LAS PIÑAS CITY</span>
+          <h1>Good coffee.<br><em>Closer to home.</em></h1>
+          <p>Find your next favorite café around Las Piñas. Browse by barangay, discover different coffee spots, and get the details you need before you visit.</p>
+          <div class="hero-actions"><a class="btn btn-primary" id="heroCta" href="login.html?view=signup">Get started <span aria-hidden="true">↗</span></a><a class="text-link" href="#how-it-works">How it works <span aria-hidden="true">→</span></a></div>
+          <div class="hero-note"><span class="note-icon">✦</span> Made for coffee lovers exploring their own city.</div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85" alt="Warm coffee shop setting with freshly brewed coffee" onerror="this.style.display='none'">
+          <div class="hero-stamp"><span>☕</span><strong>Find your<br>coffee spot</strong><small>LAS PIÑAS, PH</small></div>
+          <div class="visual-caption">A little coffee. A lot of local discoveries.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section discovery-section" id="members"><div class="container">
+      <div class="section-heading centered"><div><span class="eyebrow">FOR MEMBERS</span><h2>What you get when you sign in<span class="dot">.</span></h2><p>An account is free. It opens the full café directory.</p></div></div>
+      <div class="preview-grid"><article class="preview-card"><img src="assets/preview-search.png" alt="The Explore page with search filters and café cards" loading="lazy" width="800" height="500"><div><h3>Search and filter</h3><p>Find cafés by name, street, barangay, or café type.</p></div></article><article class="preview-card"><img src="assets/preview-map.png" alt="A barangay highlighted on the Las Piñas map" loading="lazy" width="800" height="500"><div><h3>City map</h3><p>See where each barangay is and which cafés are pinned there.</p></div></article><article class="preview-card"><img src="assets/preview-details.png" alt="A café details window" loading="lazy" width="800" height="500"><div><h3>Details and favorites</h3><p>Check hours and addresses, get directions, and save the places you like.</p></div></article></div>
+      <p class="centered-action" data-guest><a class="btn btn-primary" href="login.html?view=signup">Create a free account <span aria-hidden="true">↗</span></a></p>
+    </div></section>
+
+    <section class="section about-section" id="about"><div class="container about-grid"><div class="about-art"><div class="about-art-inner"><span class="art-top">A CUP OF LOCAL DISCOVERY</span><span class="art-cup" aria-hidden="true">☕</span><span class="art-bottom">BREWED FOR LAS PIÑAS</span></div></div><div class="about-copy"><span class="eyebrow">THE STORY BEHIND THE SITE</span><h2>About FindMyCoffee<span class="dot">.</span></h2><p>FindMyCoffee is a café discovery website created as an academic project. It aims to help residents and visitors explore coffee shops across the barangays of Las Piñas City.</p><p>Our directory brings together café locations, categories, and useful details in one easy-to-browse website. The project is developed by a student team interested in making local café discovery simpler.</p><a class="text-link" href="#objectives">See our objectives <span aria-hidden="true">→</span></a></div></div></section>
+
+    <section class="section objectives-section" id="objectives"><div class="container"><div class="section-heading centered"><div><span class="eyebrow">WHAT WE AIM TO DO</span><h2>Our objectives<span class="dot">.</span></h2><p>Helping you explore local cafés with less effort.</p></div></div><div class="objective-grid"><article class="info-card"><span class="info-icon">⌕</span><h3>Discover cafés</h3><p>Make it easier to find coffee shops in Las Piñas through a simple, searchable directory.</p></article><article class="info-card"><span class="info-icon">⌖</span><h3>Explore locations</h3><p>Help visitors browse cafés by barangay and explore nearby communities.</p></article><article class="info-card"><span class="info-icon">☕</span><h3>Compare options</h3><p>Present café types, addresses, opening hours, and other available details in one place.</p></article></div></div></section>
+
+    <section class="section steps-section" id="how-it-works"><div class="container"><div class="section-heading centered"><div><span class="eyebrow">FIVE SIMPLE STEPS</span><h2>How it works<span class="dot">.</span></h2><p>Your next coffee stop is only a few clicks away.</p></div></div><div class="steps-grid"><div class="step"><span class="step-number">01</span><span class="step-icon">✎</span><h3>Sign up</h3><p>Create a free account and confirm your email.</p></div><div class="step"><span class="step-number">02</span><span class="step-icon">⌕</span><h3>Search</h3><p>Search by name or pick a barangay.</p></div><div class="step"><span class="step-number">03</span><span class="step-icon">⌖</span><h3>See the map</h3><p>Find where the area and its cafés are.</p></div><div class="step"><span class="step-number">04</span><span class="step-icon">ⓘ</span><h3>View details</h3><p>Read the café information.</p></div><div class="step"><span class="step-number">05</span><span class="step-icon">↗</span><h3>Get directions</h3><p>Open the location in Google Maps.</p></div></div></div></section>
+
+    <section class="section locations-section" id="locations"><div class="container">
+      <div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR NEIGHBORHOOD</span><h2>Discover by barangay<span class="dot">.</span></h2><p>Choose a barangay to see where it is in Las Piñas City.</p></div></div>
+      <div class="barangay-map">
+        <div class="barangay-side">
+          <label class="field"><span>Find a barangay</span><input id="barangaySearch" type="search" placeholder="Try Pilar..." autocomplete="off"></label>
+          <ul class="barangay-list" id="barangayList"></ul>
+          <p class="hint" id="barangayNone" hidden>No barangay matches that name.</p>
+        </div>
+        <div class="map-stage">
+          <div class="city-map" id="cityMap" role="region" aria-label="Map of Las Piñas City"></div>
+          <div class="map-info">
+            <div aria-live="polite"><strong id="mapTitle">Las Piñas City</strong><span id="mapCount"></span></div>
+            <div class="map-actions"><a class="btn btn-primary" id="mapAction" href="login.html" hidden></a><button class="btn btn-outline" type="button" id="mapReset" hidden>Reset view</button></div>
+          </div>
+          <p class="notice" id="mapError" role="status" hidden></p>
+        </div>
+      </div>
+      <p class="location-hint">Barangay outlines are from OpenStreetMap and are for guidance only.</p>
+    </div></section>
+
+    <section class="section faq-section" id="faqs"><div class="container faq-layout"><div><span class="eyebrow">GOOD TO KNOW</span><h2>Frequently asked<br>questions<span class="dot">.</span></h2><p>Quick answers to help you use FindMyCoffee.</p><div class="faq-decoration" aria-hidden="true">☕</div></div><div class="faq-list"><details><summary>What is FindMyCoffee?</summary><p>FindMyCoffee is an academic café discovery website that helps users explore coffee shops in Las Piñas City.</p></details><details><summary>Do I need an account?</summary><p>You can read about the site and view the barangay map without one. A free account is needed to see café listings, search, and save favorites.</p></details><details><summary>What locations does FindMyCoffee cover?</summary><p>All 20 barangays of Las Piñas City. Café listings appear as information is added for each barangay.</p></details><details><summary>How can I search for cafés?</summary><p>Sign in and open Explore. Type a café name, street, or type, or pick a barangay from the filter or the map.</p></details><details><summary>Why do you offer two-factor authentication?</summary><p>It protects your account even if someone learns your password. You can turn it on in your Account page using an authenticator app.</p></details><details><summary>Is my data safe?</summary><p>We collect only what the site needs. Passwords are handled by our sign-in provider and are never visible to the team. Read the privacy notice for details.</p></details><details><summary>Are the café details updated?</summary><p>Each café shows when its details were last checked. You can report wrong information from the café’s details window. Please confirm hours and availability with the café.</p></details></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a><p>Discover local coffee spots, one barangay at a time.</p></div><div><h3>Quick links</h3><a href="#home">Home</a><a href="#about">About Us</a><a href="#locations">Map</a><a href="#faqs">FAQs</a><a href="login.html">Log in</a><a href="privacy.html">Privacy notice</a></div><div><h3>Our location</h3><p>⌖ Las Piñas City, Metro Manila, Philippines</p><p>A student café discovery project.</p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> FindMyCoffee. All rights reserved.</span><span>Made with ☕ for Las Piñas.</span></div></footer>
+</body>
+</html>

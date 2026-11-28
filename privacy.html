@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#513b31">
+  <meta name="description" content="How FindMyCoffee handles your data.">
+  <title>Privacy Notice | FindMyCoffee</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <!-- Start connecting to the font, library and database servers right away. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://jmgxmbiviqhjqydzfbdz.supabase.co" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <script type="module" src="js/privacy.js"></script>
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Chrome loads a page in the background when you hover a link, so it opens instantly. -->
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'], [data-no-prerender]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="FindMyCoffee home"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="index.html#locations">Map</a>
+        <a class="nav-link" href="index.html#faqs">FAQs</a>
+        <span class="auth-links" id="authLinks"></span>
+      </div>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="container prose">
+      <section class="panel">
+        <span class="eyebrow">YOUR DATA</span>
+        <h1>Privacy notice<span class="dot">.</span></h1>
+        <p>FindMyCoffee is an academic project. This notice explains what we collect and why, following the Data Privacy Act of 2012 (Republic Act No. 10173). Last updated: November 2026.</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Account details:</strong> your email address, display name, and password. The password is stored only in scrambled (hashed) form by our sign-in provider.</li>
+          <li><strong>Two-factor authentication:</strong> the link to your authenticator app, if you turn it on.</li>
+          <li><strong>Activity you choose to save:</strong> favorite cafés and reports about wrong information.</li>
+          <li><strong>Consent record:</strong> the date you agreed to this notice.</li>
+        </ul>
+        <h2>Why we collect it</h2>
+        <p>To sign you in, keep your account secure, save your favorites, send account emails (confirmation and password reset), and correct café information. We do not sell your data or use it for advertising.</p>
+        <h2>Services we rely on</h2>
+        <ul>
+          <li><strong>Supabase</strong> stores accounts and data.</li>
+          <li><strong>Vercel</strong> hosts the website and can see your IP address when you visit.</li>
+          <li><strong>An email service</strong> delivers account emails.</li>
+          <li><strong>Cloudflare Turnstile</strong> may check that sign-ups come from people.</li>
+          <li><strong>OpenStreetMap, Google Fonts, Unsplash, and jsDelivr</strong> deliver the map, fonts, photos, and code. Your browser contacts them directly, so they can see your IP address.</li>
+        </ul>
+        <p>Map data © <a class="inline-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
+        <p>Your browser also stores your sign-in session so you stay logged in. We do not use advertising cookies.</p>
+        <h2>How long we keep it</h2>
+        <p>Until you delete your account. Deleting it removes your profile, favorites, reviews, and reports.</p>
+        <h2>Your rights</h2>
+        <p>You may ask to see, correct, or delete your data, object to its use, and complain to the National Privacy Commission. You can change your display name and delete your account from the <a class="inline-link" href="account.html">Account page</a>.</p>
+        <h2>Contact</h2>
+        <p>Contact the FindMyCoffee project team: <strong>[add a team contact email here]</strong>.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a><p>Discover local coffee spots, one barangay at a time.</p></div><div><h3>Quick links</h3><a href="index.html#home">Home</a><a href="index.html#about">About Us</a><a href="index.html#locations">Map</a><a href="index.html#faqs">FAQs</a><a href="login.html">Log in</a><a href="privacy.html">Privacy notice</a></div><div><h3>Our location</h3><p>⌖ Las Piñas City, Metro Manila, Philippines</p><p>A student café discovery project.</p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> FindMyCoffee. All rights reserved.</span><span>Made with ☕ for Las Piñas.</span></div></footer>
+</body>
+</html>

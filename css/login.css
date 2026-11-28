@@ -1,0 +1,28 @@
+/* Login and reset-password pages: homepage styling at the same card width. */
+.auth{padding:48px 0 70px}
+.auth-card{padding:34px 32px}
+.auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-family:'Playfair Display',Georgia,serif;font-size:22px;letter-spacing:-.5px}
+.auth-brand .brand-mark{background:#e6d2b8}
+.auth-brand strong span{color:#9c735a}
+.auth-card .eyebrow{display:block;margin-bottom:10px}
+.auth-card h1{font-size:clamp(32px,5vw,42px);letter-spacing:-1px;margin-bottom:8px}
+.auth-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+
+/* Tabs styled like the filter controls */
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.auth-tabs button{height:46px;border:1px solid #dfd3c5;border-radius:9px;background:rgba(255,255,255,.55);color:var(--brown);font-weight:700;font-size:13px}
+.auth-tabs button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:white}
+
+.auth-card .text-link{background:none;border-width:0 0 1px;border-style:solid;border-color:var(--coffee);padding:0 0 3px;color:var(--chocolate)}
+.auth-card .forgot{align-self:flex-end;margin-top:-4px}
+.auth-card .back{align-self:center}
+.auth-card .btn-primary{height:50px}
+.consent{align-items:flex-start}
+.consent input{margin-top:4px}
+.consent a{text-decoration:underline;font-weight:700}
+.captcha:empty{display:none}
+#code{text-align:center;font-size:24px;font-weight:700;letter-spacing:9px}
+.auth-card .hero-note{margin:28px 0 0}
+.auth-back{text-align:center;margin:4px 0 0}
+
+@media(max-width:720px){.auth-card{padding:26px 20px}}

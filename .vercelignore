@@ -1,0 +1,12 @@
+# Files Vercel should not publish. The website does not need them.
+.env
+.env.*
+__pycache__
+/scripts
+/supabase
+/docs
+/serve.py
+/start.bat
+/README.md
+/PLAN.md
+/PLAN-v2.md

@@ -1,0 +1,91 @@
+/* City map, the Explore split view and the homepage member preview. */
+.barangay-map{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:stretch}
+.barangay-side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.barangay-list{list-style:none;margin:0;padding:4px;height:456px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.barangay-list .location-button{width:100%;padding:12px 15px;flex-shrink:0}
+.barangay-list .location-count{font-size:11px;font-weight:500;opacity:.75;white-space:nowrap}
+.hint{font-size:12px;color:var(--muted);margin:0}
+
+.map-stage{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* isolation keeps Leaflet's layers below the header and popups. */
+.city-map{position:relative;isolation:isolate;height:480px;border-radius:var(--radius);border:1px solid var(--line);background:#ede2d2;box-shadow:var(--shadow);overflow:hidden}
+/* Mute the street tiles so the highlighted barangay stands out. */
+.city-map .leaflet-tile-pane,.pin-map .leaflet-tile-pane{filter:sepia(.28) saturate(.65) brightness(1.04)}
+.leaflet-container{font-family:'DM Sans',Arial,sans-serif}
+.leaflet-container.leaflet-container .leaflet-control-attribution{background:transparent;box-shadow:none;padding:0 8px 4px;font-size:9px;color:rgba(56,39,31,.6);text-shadow:0 0 3px rgba(255,255,255,.9);pointer-events:none}
+.leaflet-interactive:focus{outline:none}
+.map-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:12px;
+  background:rgba(255,253,248,.75);border:1px solid var(--line)}
+.map-info strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:19px}
+.map-info span{font-size:12px;color:var(--muted)}
+.map-actions{display:flex;gap:8px;flex-wrap:wrap}
+.map-stage .notice{margin:0}
+
+/* Explore: cafes beside the map */
+.explore-page{padding:48px 0 80px;min-height:70vh}
+.explore-page .container{width:min(1280px,calc(100% - 44px))}
+.explore-page h1{font-size:clamp(34px,4vw,49px);letter-spacing:-1px;margin-bottom:10px}
+.explore-page .results-bar h2{font-size:29px;margin:0}
+.filter-checks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px}
+.cafe-extras{font-size:11px;font-weight:700;color:#76492e;margin:0}
+/* Cafes without a photo yet */
+.cafe-image:not(:has(img))::after{content:"☕";position:absolute;inset:0;display:grid;place-items:center;font-size:56px;opacity:.55}
+.cafe-image:not(:has(img)){height:140px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.split-list .cafe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.split-map{position:sticky;top:100px}
+.split-map .city-map{height:min(620px,calc(100vh - 220px));min-height:360px}
+.cafe-checked{font-size:11px;color:var(--muted);margin:0 0 12px}
+.report-form{margin-top:18px}
+#reportMessage{margin:16px 0 0}
+
+/* Homepage: what members get */
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.preview-card{overflow:hidden;border-radius:15px;background:rgba(255,253,248,.7);border:1px solid var(--line);box-shadow:0 7px 25px rgba(56,39,31,.08)}
+.preview-card img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-bottom:1px solid var(--line)}
+.preview-card div{padding:20px}
+.preview-card h3{font-family:'Playfair Display',Georgia,serif;font-size:21px;margin-bottom:8px}
+.preview-card p{font-size:13px;color:var(--muted);margin:0}
+.centered-action{text-align:center;margin:32px 0 0}
+
+@media(max-width:1000px){
+  .split-list .cafe-grid{grid-template-columns:1fr}
+  .barangay-map{grid-template-columns:260px minmax(0,1fr)}
+}
+@media(max-width:720px){
+  /* Map first, then the list as a sideways row of buttons. */
+  .barangay-map{grid-template-columns:minmax(0,1fr)}
+  .barangay-map .map-stage{order:-1}
+  .barangay-list{height:auto;flex-direction:row;overflow-x:auto;padding-bottom:10px}
+  .barangay-list .location-button{width:auto;white-space:nowrap}
+  .city-map{height:340px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split-map{position:static;order:-1}
+  .split-map .city-map{height:320px;min-height:0}
+  .preview-grid{grid-template-columns:1fr}
+  .explore-page{padding-top:32px}
+  .explore-page .container{width:min(100% - 30px,560px)}
+}
+
+/* Homepage spacing: each menu option shows its content right away. */
+.home .section{padding:40px 0}
+.home .section-heading{margin-bottom:24px}
+@media(min-width:721px){
+  .home .hero-visual{min-height:0}
+  .home .hero-visual>img{height:clamp(360px,calc(100vh - 165px),500px)}
+  /* The whole map section fits on one screen, with all barangays beside the map. */
+  .barangay-map{grid-template-columns:440px minmax(0,1fr);height:clamp(430px,calc(100vh - 295px),620px)}
+  .barangay-side,.barangay-map .map-stage{min-height:0}
+  .barangay-list{flex:1;height:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-content:start}
+  .barangay-list{gap:6px}
+  .barangay-list .location-button{padding:6px 12px;font-size:12px}
+  .barangay-map .map-info{padding:10px 16px}
+  .barangay-map .map-stage{position:relative}
+  .barangay-map .city-map{flex:1;height:auto}
+  .barangay-map .map-info{position:absolute;z-index:2;left:12px;right:12px;bottom:26px;background:rgba(255,253,248,.93)}
+  .barangay-map .map-stage .notice{position:absolute;z-index:3;top:12px;left:56px;right:12px}
+}
+@media(min-width:721px) and (max-width:1000px){
+  .barangay-map{grid-template-columns:250px minmax(0,1fr)}
+  .barangay-list{grid-template-columns:1fr}
+}

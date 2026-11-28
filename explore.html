@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#513b31">
+  <meta name="robots" content="noindex">
+  <title>Explore Cafés | FindMyCoffee</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <!-- Start connecting to the font, library and database servers right away. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://jmgxmbiviqhjqydzfbdz.supabase.co" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/map.css">
+  <script type="module" src="js/explore.js"></script>
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Chrome loads a page in the background when you hover a link, so it opens instantly. -->
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[href^='#'], [data-no-prerender]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="FindMyCoffee home"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link guest-only" href="index.html">Home</a>
+        <span class="auth-links" id="authLinks"><a class="nav-link active" href="explore.html">Explore</a><a class="nav-link" href="explore.html?favorites=1">Favorites</a><a class="nav-link" href="account.html">Account</a><button type="button" class="nav-link nav-cta" data-signout>Log out</button></span>
+      </div>
+    </nav>
+  </header>
+  <main class="explore-page">
+    <div class="container">
+      <p class="notice error" id="pageError" role="status" hidden></p>
+      <div id="content">
+        <div class="section-heading"><div><span class="eyebrow">EXPLORE THE DIRECTORY</span><h1>Find your kind of café<span class="dot">.</span></h1><p>Search, filter, or pick a barangay on the map.</p></div></div>
+        <div class="filter-panel">
+          <div class="filter-grid">
+            <label class="field"><span>Search cafés</span><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Name, street, or café type..." autocomplete="off"></div></label>
+            <label class="field"><span>Barangay</span><select id="barangayFilter"><option value="">All barangays</option></select></label>
+            <label class="field"><span>Café type</span><select id="typeFilter"><option value="">All café types</option></select></label>
+            <button class="btn btn-outline clear-button" id="clearFilters" type="button">Clear filters ↺</button>
+          </div>
+          <div class="filter-checks">
+            <label class="check"><input type="checkbox" id="wifiOnly"> Has Wi-Fi</label>
+            <label class="check"><input type="checkbox" id="chargingOnly"> Has charging stations</label>
+          </div>
+        </div>
+        <div class="results-bar"><div><span class="eyebrow">CAFÉ RECOMMENDATIONS</span><h2 id="resultsTitle">Places to discover</h2></div><span class="result-count" id="resultCount" role="status" aria-live="polite"></span></div>
+        <p class="notice" id="dataNotice" role="status" hidden></p>
+        <p><button class="btn btn-primary" type="button" id="retry" hidden>Try again</button></p>
+        <div class="split">
+          <div class="split-list">
+            <div class="cafe-grid" id="cafeGrid"></div>
+            <div class="empty-state" id="emptyState" hidden><span aria-hidden="true">☕</span><h3 id="emptyTitle">No cafés found</h3><p id="emptyText">Try a different café name, barangay, or café type.</p><button class="btn btn-primary" id="emptyClear" type="button">Clear filters</button></div>
+          </div>
+          <div class="split-map">
+            <div class="map-stage">
+              <div class="city-map" id="cityMap" role="region" aria-label="Map of Las Piñas City"></div>
+              <div class="map-info">
+                <div aria-live="polite"><strong id="mapTitle">Las Piñas City</strong><span id="mapCount"></span></div>
+                <div class="map-actions"><button class="btn btn-outline" type="button" id="mapReset" hidden>Reset view</button></div>
+              </div>
+              <p class="notice" id="mapError" role="status" hidden></p>
+            </div>
+          </div>
+        </div>
+        <p class="data-note">Please confirm café details, ratings, and hours before visiting.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">☕</span><span>FindMy<span class="brand-accent">Coffee</span></span></a><p>Discover local coffee spots, one barangay at a time.</p></div><div><h3>Quick links</h3><a href="index.html#home">Home</a><a href="index.html#about">About Us</a><a href="index.html#locations">Map</a><a href="index.html#faqs">FAQs</a><a href="login.html">Log in</a><a href="privacy.html">Privacy notice</a></div><div><h3>Our location</h3><p>⌖ Las Piñas City, Metro Manila, Philippines</p><p>A student café discovery project.</p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> FindMyCoffee. All rights reserved.</span><span>Made with ☕ for Las Piñas.</span></div></footer>
+
+  <div class="modal-backdrop" id="cafeModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><button class="modal-close" id="closeModal" type="button" aria-label="Close café details"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div id="modalContent"></div></section></div>
+</body>
+</html>

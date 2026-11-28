@@ -1,0 +1,46 @@
+/* Glass surfaces on top of the original design. Page and section backgrounds stay as in style.css.
+   To go back to the solid design, remove this file's <link> from the HTML pages. */
+:root{
+  --glass:rgba(255,253,248,.55);
+  --glass-edge:rgba(255,255,255,.85);
+  --glass-shadow:0 10px 30px rgba(56,39,31,.1),0 0 0 1px rgba(128,97,78,.14);
+  --blur:blur(14px) saturate(130%);
+}
+
+/* Header: page content shows through it while scrolling. */
+.site-header{background:rgba(89,67,55,.78);border-bottom:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.nav-link:hover,.nav-link.active,.nav-cta{background:rgba(255,255,255,.15)}
+
+/* Cards and panels */
+.filter-panel,.cafe-card,.info-card,.step,.location-button,.faq-list details,.panel,.empty-state{
+  background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.faq-list details,.faq-list details:first-child{border:1px solid var(--glass-edge);border-radius:12px;padding:17px 20px;margin-bottom:10px}
+.faq-list details p{margin-right:5px}
+.location-button:hover,.location-button.selected{background:rgba(104,77,61,.92);border-color:rgba(255,255,255,.3)}
+
+/* Hero stamp and photo badges sit on pictures, where the frosting is most visible. */
+.hero-stamp,.image-badge,.cafe-image .favorite{background:rgba(255,248,236,.7);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+
+/* Form controls */
+.field input,.field select,.field textarea{background:rgba(255,255,255,.6);border-color:rgba(89,67,55,.2)}
+.field input:focus,.field select:focus,.field textarea:focus{background:rgba(255,255,255,.95)}
+.btn-outline{background:rgba(255,255,255,.4)}
+.tabs button[aria-pressed="true"]{background:var(--brown);border-color:var(--brown)}
+
+/* Café details popup */
+.modal-backdrop{background:rgba(24,16,12,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal{background:rgba(255,250,243,.86);border:1px solid var(--glass-edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+
+@media(max-width:720px){
+  /* The menu sits inside the blurred header, so it needs a nearly solid fill. */
+  .nav-links{background:rgba(89,67,55,.97)}
+}
+
+/* Solid surfaces where blur is not supported. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .filter-panel,.cafe-card,.info-card,.step,.panel,.modal{background:#fffdf8}
+  .site-header{background:var(--brown)}
+}
