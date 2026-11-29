@@ -5,12 +5,11 @@ __pycache__/
 .venv/
 
 # Kept on the team's computers, not on GitHub:
-# admin scripts, café data, local server, docs, screenshots and planning notes
+# admin scripts, café data, local server, docs and planning notes
 scripts/
 serve.py
 start.bat
 docs/
-assets/
 PLAN.md
 PLAN-v2.md
 supabase/email-templates/
