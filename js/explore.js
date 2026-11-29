@@ -116,9 +116,14 @@ function render() {
 }
 
 function selectBarangay(name) {
+  // A shorter list makes the page shorter, and the browser would jump to the footer.
+  // If the visitor has scrolled into the results, keep the map where it is and show the list from its start.
+  const split = document.querySelector('.split');
+  const scrolledIn = split.getBoundingClientRect().top < 100;
   barangayFilter.value = name;
   map?.select(barangayFilter.value);
   render();
+  if (scrolledIn) scrollTo({ top: split.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' });
 }
 
 // Explore and Favorites are the same page, so switching between them needs no reload.
