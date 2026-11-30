@@ -312,7 +312,10 @@ async function loadData() {
     barangayFilter.length = 1;
     typeFilter.length = 1;
     fillSelect(barangayFilter, barangays);
-    fillSelect(typeFilter, types);
+    // Show the café types in a fixed order. Any other type goes at the end.
+    const order = ['Aesthetic Café', 'Internet Café', 'Study/Work Café', 'Themed Café', 'Grab and Go Café'];
+    const rank = name => (order.indexOf(name) + order.length + 1) % (order.length + 1);
+    fillSelect(typeFilter, types.sort((a, b) => rank(a.name) - rank(b.name)));
 
     const params = new URLSearchParams(location.search);
     barangayFilter.value = params.get('barangay') ?? '';

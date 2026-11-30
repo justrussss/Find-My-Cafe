@@ -27,7 +27,7 @@ insert into public.cafe_types (name) values
   ('Internet Café'),
   ('Study/Work Café'),
   ('Themed Café'),
-  ('Grab-and-Go Café')
+  ('Grab and Go Café')
 on conflict do nothing;
 
 insert into public.cafes (name, barangay_id, type_id, address, hours, delivery, description, image_url, is_sample)
