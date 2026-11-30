@@ -46,8 +46,8 @@ User reports are in the `cafe_reports` table. The setup includes sample cafés o
 
 ## Optional
 - **CAPTCHA:** add a Cloudflare Turnstile site key to `js/config.js` and turn on CAPTCHA protection in Supabase.
-- **Email:** Supabase's built-in email is limited. For real use, set up custom SMTP in
-  **Authentication > Emails > SMTP Settings**.
+- **Email:** confirmation and password reset emails go through Mailjet's free SMTP.
+  Set it up in **Authentication > Emails > SMTP Settings** (host `in-v3.mailjet.com`, port 587).
 
 ## Not built yet
 Writing reviews, "Suggest a café", "Open now" hours and photo uploads.
