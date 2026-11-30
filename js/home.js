@@ -5,6 +5,12 @@ import { needsSecondFactor } from './mfa.js';
 import { createMap, loadShapes } from './map.js';
 import { $, escapeHTML, initNav, showMessage } from './ui.js';
 
+// Signed-in members skip the welcome page and go straight to the app.
+// replace() keeps this page out of the history, so Back does not loop.
+if (supabase && await getUser() && !await needsSecondFactor()) {
+  location.replace('explore.html');
+}
+
 initNav();
 $('year').textContent = new Date().getFullYear();
 
@@ -28,7 +34,6 @@ document.querySelectorAll('.faq-list details').forEach(detail => {
   });
 });
 
-let signedIn = false;
 let counts = new Map();
 let names = [];
 let selected = '';
@@ -61,8 +66,8 @@ function renderInfo() {
   const action = $('mapAction');
   action.hidden = !selected;
   const target = `explore.html?barangay=${encodeURIComponent(selected)}`;
-  action.href = signedIn ? target : `login.html?next=${encodeURIComponent(target)}`;
-  action.textContent = signedIn ? 'See cafés ↗' : 'Log in to see cafés ↗';
+  action.href = `login.html?next=${encodeURIComponent(target)}`;
+  action.textContent = 'Log in to see cafés ↗';
 }
 
 function select(name) {
@@ -113,13 +118,6 @@ await renderAuthLinks($('authLinks'));
 
 if (supabase) {
   try {
-    signedIn = Boolean(await getUser()) && !await needsSecondFactor();
-    if (signedIn) {
-      $('heroCta').href = 'explore.html';
-      $('heroCta').firstChild.textContent = 'Go to Explore ';
-      document.querySelectorAll('[data-guest]').forEach(el => { el.hidden = true; });
-      renderInfo();
-    }
     const { data, error } = await supabase.rpc('barangay_cafe_counts');
     if (error) throw error;
     counts = new Map(data.map(row => [row.barangay, row.cafes]));
