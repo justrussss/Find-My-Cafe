@@ -153,9 +153,10 @@ function openCafeDetails(id) {
   const cafe = cafes.find(item => item.id === id);
   if (!cafe) return;
   if (modalBackdrop.hidden) lastFocusedElement = document.activeElement;
-  const query = cafe.latitude != null ? `${cafe.latitude},${cafe.longitude}` : cafe.address;
-  // Prefer the team's exact Google Maps link when there is one.
-  const search = query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : '';
+  // Prefer the team's exact Google Maps link. Without one, search for the café by
+  // name and address, so Google opens the café's own listing, not a bare pin.
+  const query = [cafe.name, cafe.address || `${cafe.barangay}, Las Piñas City`].join(', ');
+  const search = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
   const mapsURL = cafe.maps_url?.startsWith('https://') ? cafe.maps_url : search;
   modalContent.innerHTML = `
     ${cafe.image_url ? `<img class="modal-photo" src="${escapeHTML(cafe.image_url)}" alt="Illustrative café photograph">` : ''}
