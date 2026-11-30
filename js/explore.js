@@ -25,7 +25,10 @@ function fillSelect(select, rows) {
 }
 
 function ratingLabel(cafe) {
-  if (cafe.rating === null) return '☆ No ratings yet';
+  // Member reviews come first. Until a café has some, show its Google rating.
+  if (cafe.rating === null) {
+    return cafe.google_rating == null ? '☆ No ratings yet' : `★ ${Number(cafe.google_rating).toFixed(1)} / 5 on Google`;
+  }
   const word = cafe.review_count === 1 ? 'review' : 'reviews';
   return `★ ${Number(cafe.rating).toFixed(1)} / 5 (${cafe.review_count} ${word})`;
 }
