@@ -9,8 +9,16 @@ export function safeNext(value, fallback = 'explore.html') {
   return PAGES.includes(String(value ?? '').split('?')[0]) ? value : fallback;
 }
 
+// Chrome may load a page in the background before it is opened (prerendering).
+// Wait until it is really shown, so the sign-in check is not out of date
+// (for example, a page loaded while signed in but opened after logging out).
+const shown = document.prerendering
+  ? new Promise(resolve => document.addEventListener('prerenderingchange', resolve, { once: true }))
+  : Promise.resolve();
+
 export async function getUser() {
   if (!supabase) return null;
+  await shown;
   const { data } = await supabase.auth.getSession();
   return data.session?.user ?? null;
 }
@@ -34,6 +42,19 @@ export async function signOut() {
   location.href = 'index.html';
 }
 
+// The Back button can show a saved copy of a page. If the person logged in or out
+// since then, reload it so the menu and page match.
+let watching = false;
+function watchBackButton() {
+  if (watching) return;
+  watching = true;
+  addEventListener('pageshow', async event => {
+    if (!event.persisted) return;
+    const signedIn = Boolean(await getUser());
+    if (signedIn !== document.body.classList.contains('signed-in')) location.reload();
+  });
+}
+
 // Navigation links that depend on whether someone is signed in.
 export async function renderAuthLinks(container) {
   const guest = '<a class="nav-link nav-cta" href="login.html">Log in</a>';
@@ -43,6 +64,7 @@ export async function renderAuthLinks(container) {
     if (user && await needsSecondFactor()) user = null;
   } catch (error) { console.error(error); }
   document.body.classList.toggle('signed-in', Boolean(user));
+  watchBackButton();
   if (!user) { container.innerHTML = guest; return; }
 
   let page = location.pathname.split('/').pop();
