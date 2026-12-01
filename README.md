@@ -50,6 +50,6 @@ User reports are in the `cafe_reports` table. The setup includes sample cafés o
   Set it up in **Authentication > Emails > SMTP Settings** (host `in-v3.mailjet.com`, port 587).
 
 ## Not built yet
-Writing reviews, "Suggest a café", "Open now" hours and photo uploads.
+Writing reviews, "Suggest a café".
 
 Map data © OpenStreetMap contributors (ODbL).
