@@ -174,6 +174,10 @@ function openCafeDetails(id) {
         <div class="modal-detail"><strong>Charging stations</strong><span>${amenity(cafe.charging)}</span></div>
       </div>
       <p class="modal-description">${escapeHTML(cafe.description)}</p>
+      <section class="modal-gallery" id="cafeGallery" aria-labelledby="galleryTitle" hidden>
+        <h3 id="galleryTitle">Photos</h3>
+        <div class="gallery-grid"></div>
+      </section>
       <p class="data-note">${escapeHTML(checkedLabel(cafe))}. Please confirm with the café before visiting.</p>
       <div class="modal-actions">
         ${mapsURL ? `<a class="btn btn-primary" href="${escapeHTML(mapsURL)}" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>` : '<button class="btn btn-outline" type="button" disabled>Map unavailable until address is added</button>'}
@@ -188,6 +192,8 @@ function openCafeDetails(id) {
       <p class="notice" id="reportMessage" role="status" hidden></p>
     </div>`;
   modalContent.querySelector('img')?.addEventListener('error', event => event.target.remove());
+  modalContent.dataset.cafe = String(cafe.id);
+  showGallery(cafe);
   modalBackdrop.hidden = false;
   document.body.classList.add('modal-open');
   modalBox.scrollTop = 0;
@@ -222,7 +228,89 @@ async function sendReport(event, cafeId) {
   showMessage(message, 'Thank you. Our team will check this café.', 'success');
 }
 
+// Photo gallery: every photo the team collected for a café, under its description.
+// The list (data/cafe-photos.json) loads the first time a café is opened.
+let photoList = null;
+function loadPhotos() {
+  photoList ??= fetch('data/cafe-photos.json')
+    .then(response => { if (!response.ok) throw new Error(response.statusText); return response.json(); })
+    .catch(error => { console.error('Photos are unavailable:', error.message); photoList = null; return {}; });
+  return photoList;
+}
+
+async function showGallery(cafe) {
+  const photos = (await loadPhotos())[`${cafe.name}|${cafe.barangay}`] ?? [];
+  const section = $('cafeGallery');
+  // Stop if the visitor closed this café or opened another while the list loaded.
+  if (!section || modalContent.dataset.cafe !== String(cafe.id) || !photos.length) return;
+  $('galleryTitle').textContent = `Photos (${photos.length})`;
+  section.querySelector('.gallery-grid').innerHTML = photos.map((photo, index) => `
+    <button type="button" class="gallery-thumb" data-photo="${index}" aria-label="Open photo ${index + 1} of ${photos.length}">
+      <img src="${escapeHTML(photo.src)}" alt="" loading="lazy" width="${photo.w}" height="${photo.h}">
+    </button>`).join('');
+  section.hidden = false;
+  section.addEventListener('click', event => {
+    const thumb = event.target.closest('[data-photo]');
+    if (thumb) openViewer(cafe, photos, Number(thumb.dataset.photo), thumb);
+  });
+}
+
+// Full-screen photo viewer with previous / next, arrow keys, swipe and Esc.
+const viewer = document.createElement('div');
+viewer.className = 'photo-viewer';
+viewer.hidden = true;
+viewer.setAttribute('role', 'dialog');
+viewer.setAttribute('aria-modal', 'true');
+viewer.setAttribute('aria-label', 'Café photo');
+viewer.innerHTML = `
+  <button class="viewer-close" type="button" aria-label="Close photo">×</button>
+  <button class="viewer-nav viewer-prev" type="button" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <button class="viewer-nav viewer-next" type="button" aria-label="Next photo">›</button>`;
+document.body.append(viewer);
+const viewerImage = viewer.querySelector('img');
+let viewerPhotos = [], viewerIndex = 0, viewerCafe = null, viewerReturn = null;
+
+function showPhoto(index) {
+  viewerIndex = (index + viewerPhotos.length) % viewerPhotos.length;
+  viewerImage.src = viewerPhotos[viewerIndex].src;
+  viewerImage.alt = `${viewerCafe.name}, photo ${viewerIndex + 1}`;
+  viewer.querySelector('figcaption').textContent = `${viewerCafe.name} · ${viewerIndex + 1} of ${viewerPhotos.length}`;
+}
+
+function openViewer(cafe, photos, index, from) {
+  viewerCafe = cafe;
+  viewerPhotos = photos;
+  viewerReturn = from;
+  viewer.querySelectorAll('.viewer-nav').forEach(button => { button.hidden = photos.length < 2; });
+  showPhoto(index);
+  viewer.hidden = false;
+  viewer.querySelector('.viewer-close').focus();
+}
+
+function closeViewer() {
+  if (viewer.hidden) return;
+  viewer.hidden = true;
+  viewerImage.removeAttribute('src');
+  viewerReturn?.focus();
+}
+
+viewer.addEventListener('click', event => {
+  if (event.target.closest('.viewer-prev')) showPhoto(viewerIndex - 1);
+  else if (event.target.closest('.viewer-next')) showPhoto(viewerIndex + 1);
+  else if (event.target.closest('.viewer-close') || event.target === viewer) closeViewer();
+});
+let touchStartX = null;
+viewer.addEventListener('touchstart', event => { touchStartX = event.touches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', event => {
+  if (touchStartX === null || viewerPhotos.length < 2) return;
+  const moved = event.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (Math.abs(moved) > 50) showPhoto(viewerIndex + (moved < 0 ? 1 : -1));
+});
+
 function closeCafeDetails() {
+  closeViewer();
   modalBackdrop.hidden = true;
   document.body.classList.remove('modal-open');
   modalContent.replaceChildren();
@@ -274,6 +362,19 @@ function bindControls() {
     if (event.target === modalBackdrop) closeCafeDetails();
   });
   document.addEventListener('keydown', event => {
+    if (!viewer.hidden) {
+      // The photo viewer sits on top of the café details: it takes the keys first.
+      if (event.key === 'Escape') closeViewer();
+      else if (event.key === 'ArrowLeft' && viewerPhotos.length > 1) showPhoto(viewerIndex - 1);
+      else if (event.key === 'ArrowRight' && viewerPhotos.length > 1) showPhoto(viewerIndex + 1);
+      else if (event.key === 'Tab') {
+        const buttons = [...viewer.querySelectorAll('button')].filter(button => !button.hidden);
+        const at = buttons.indexOf(document.activeElement);
+        event.preventDefault();
+        buttons.at((at + (event.shiftKey ? -1 : 1)) % buttons.length).focus();
+      }
+      return;
+    }
     if (modalBackdrop.hidden) return;
     if (event.key === 'Escape') closeCafeDetails();
     if (event.key !== 'Tab') return;
