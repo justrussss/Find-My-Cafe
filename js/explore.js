@@ -78,7 +78,7 @@ function createCafeCard(cafe) {
       ${extras(cafe) ? `<p class="cafe-extras">${escapeHTML(extras(cafe))}</p>` : ''}
       <p class="cafe-desc">${escapeHTML(cafe.description)}</p>
       <p class="cafe-checked">${escapeHTML(checkedLabel(cafe))}</p>
-      <button type="button" class="btn btn-primary view-details" data-id="${Number(cafe.id)}">View Details ↗</button>
+      <button type="button" class="btn btn-primary view-details" data-id="${Number(cafe.id)}">View Details ↗︎</button>
     </div>`;
   article.querySelector('img')?.addEventListener('error', event => event.target.remove());
   return article;
@@ -180,7 +180,7 @@ function openCafeDetails(id) {
       </section>
       <p class="data-note">${escapeHTML(checkedLabel(cafe))}. Please confirm with the café before visiting.</p>
       <div class="modal-actions">
-        ${mapsURL ? `<a class="btn btn-primary" href="${escapeHTML(mapsURL)}" target="_blank" rel="noopener noreferrer">Open Google Maps ↗</a>` : '<button class="btn btn-outline" type="button" disabled>Map unavailable until address is added</button>'}
+        ${mapsURL ? `<a class="btn btn-primary" href="${escapeHTML(mapsURL)}" target="_blank" rel="noopener noreferrer">Open Google Maps ↗︎</a>` : '<button class="btn btn-outline" type="button" disabled>Map unavailable until address is added</button>'}
         <button class="btn btn-outline" id="reportToggle" type="button" aria-expanded="false" aria-controls="reportForm">Report wrong info</button>
         <button class="btn btn-outline" id="modalBack" type="button">Back to cafés</button>
       </div>

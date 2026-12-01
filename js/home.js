@@ -67,7 +67,7 @@ function renderInfo() {
   action.hidden = !selected;
   const target = `explore.html?barangay=${encodeURIComponent(selected)}`;
   action.href = `login.html?next=${encodeURIComponent(target)}`;
-  action.textContent = 'Log in to see cafés ↗';
+  action.textContent = 'Log in to see cafés ↗︎';
 }
 
 function select(name) {
