@@ -52,7 +52,4 @@ User reports are in the `cafe_reports` table, and suggested cafés in `cafe_sugg
 - **Email:** confirmation and password reset emails go through Mailjet's free SMTP.
   Set it up in **Authentication > Emails > SMTP Settings** (host `in-v3.mailjet.com`, port 587).
 
-## Not built yet
-Writing reviews.
-
 Map data © OpenStreetMap contributors (ODbL).
