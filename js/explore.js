@@ -392,6 +392,48 @@ function bindControls() {
   });
 }
 
+// "Suggest a café": members send cafés that are not listed yet. The team reviews them.
+const sameName = text => text.normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLocaleLowerCase();
+
+async function sendSuggestion(event) {
+  event.preventDefault();
+  const form = event.target;
+  const message = $('suggestMessage');
+  const button = form.querySelector('[type="submit"]');
+  const name = $('suggestName').value.trim();
+  const barangayId = Number($('suggestBarangay').value);
+  const address = $('suggestAddress').value.trim();
+  const mapsUrl = $('suggestMaps').value.trim();
+  const reason = $('suggestReason').value.trim();
+
+  if (name.length < 2) { showMessage(message, 'Please enter the café name.', 'error'); $('suggestName').focus(); return; }
+  if (!barangayId) { showMessage(message, 'Please choose the barangay.', 'error'); $('suggestBarangay').focus(); return; }
+  if (mapsUrl && !mapsUrl.startsWith('https://')) {
+    showMessage(message, 'The Google Maps link should start with https://', 'error'); $('suggestMaps').focus(); return;
+  }
+  // Already listed? Point the member to it instead of sending a duplicate.
+  const listed = cafes.find(cafe => sameName(cafe.name) === sameName(name));
+  if (listed) {
+    showMessage(message, `${listed.name} (${listed.barangay}) is already in the directory. Search for it above.`, 'error');
+    return;
+  }
+
+  button.disabled = true;
+  const { error } = await supabase.from('cafe_suggestions').insert({
+    user_id: user.id, name, barangay_id: barangayId, address, maps_url: mapsUrl, reason
+  });
+  button.disabled = false;
+  if (error) {
+    console.error(error);
+    showMessage(message, error.code === '42501'
+      ? 'You have 5 suggestions waiting for review. Please wait until our team checks them.'
+      : 'Your suggestion could not be sent. Please try again later.', 'error');
+    return;
+  }
+  form.reset();
+  showMessage(message, `Thank you! We will check ${name} and add it if the details are confirmed.`, 'success');
+}
+
 async function rows(query) {
   const { data, error } = await query;
   if (error) throw error;
@@ -405,7 +447,7 @@ async function loadData() {
   try {
     const [listing, barangays, types, saved] = await Promise.all([
       rows(supabase.from('cafe_listing').select('*').order('name')),
-      rows(supabase.from('barangays').select('name').order('name')),
+      rows(supabase.from('barangays').select('id, name').order('name')),
       rows(supabase.from('cafe_types').select('name').order('id')),
       rows(supabase.from('favorites').select('cafe_id').eq('user_id', user.id))
     ]);
@@ -414,6 +456,9 @@ async function loadData() {
     barangayFilter.length = 1;
     typeFilter.length = 1;
     fillSelect(barangayFilter, barangays);
+    const suggestBarangay = $('suggestBarangay');
+    suggestBarangay.length = 1;
+    barangays.forEach(row => suggestBarangay.add(new Option(row.name, row.id)));
     // Show the café types in a fixed order. Any other type goes at the end.
     const order = ['Aesthetic Café', 'Internet Café', 'Study/Work Café', 'Themed Café', 'Grab and Go Café'];
     const rank = name => (order.indexOf(name) + order.length + 1) % (order.length + 1);
@@ -440,6 +485,7 @@ async function start() {
   $('content').hidden = false;
   bindControls();
   $('retry').addEventListener('click', loadData);
+  $('suggestForm').addEventListener('submit', sendSuggestion);
   renderAuthLinks($('authLinks')).catch(error => console.error(error));
 
   createMap($('cityMap'), { onSelect: selectBarangay, onPinClick: openCafeDetails })

@@ -71,6 +71,32 @@
           </div>
         </div>
         <p class="data-note">Please confirm café details, ratings, and hours before visiting.</p>
+
+        <section class="suggest-section" id="suggest" aria-labelledby="suggestTitle">
+          <div class="suggest-intro">
+            <span class="eyebrow">KNOW A PLACE WE MISSED?</span>
+            <h2 id="suggestTitle">Suggest a café<span class="dot">.</span></h2>
+            <p>Tell us about a café in Las Piñas that is not listed yet. Our team checks every suggestion before adding it to the directory.</p>
+          </div>
+          <form class="form suggest-form" id="suggestForm" novalidate>
+            <div class="suggest-grid">
+              <label class="field"><span>Café name</span>
+                <input id="suggestName" name="name" type="text" minlength="2" maxlength="100" required autocomplete="off" placeholder="ex: Kape Corner"></label>
+              <label class="field"><span>Barangay</span>
+                <select id="suggestBarangay" name="barangay" required><option value="">Choose a barangay</option></select></label>
+              <label class="field"><span>Address or landmark <small>(optional)</small></span>
+                <input id="suggestAddress" name="address" type="text" maxlength="200" autocomplete="off" placeholder="Street, building, or nearby landmark"></label>
+              <label class="field"><span>Google Maps link <small>(optional)</small></span>
+                <input id="suggestMaps" name="maps" type="url" maxlength="500" autocomplete="off" placeholder="https://maps.app.goo.gl/..."></label>
+              <label class="field suggest-wide"><span>Why would members like it? <small>(optional)</small></span>
+                <textarea id="suggestReason" name="reason" maxlength="500" rows="3" placeholder="Good for studying, great matcha, open late..."></textarea></label>
+            </div>
+            <div class="suggest-actions">
+              <button class="btn btn-primary" type="submit">Send suggestion</button>
+              <p class="notice" id="suggestMessage" role="status" hidden></p>
+            </div>
+          </form>
+        </section>
       </div>
     </div>
   </main>
